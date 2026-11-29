@@ -1,0 +1,66 @@
+# Didactic guide: Scripts de Reparación y Mantenimiento del Sistema / System Repair & Maintenance Scripts
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Goal
+
+Learn how to use `activacion_windows/MAS_AIO.cmd` step by step, understand each option and verify the result.
+
+## Before you start
+
+Ubicación / Path: /home/bender/Descargas/scriptsreparacion/
+
+## Step 1. Prepare the environment
+
+```bash
+git clone https://github.com/BENDER35/scripts_utiles_linux.git
+cd scripts_utiles_linux
+chmod +x activacion_windows/MAS_AIO.cmd
+```
+
+## Step 2. Test safely
+
+Run the help or dry-run mode first (if available) and read the output:
+
+```bash
+./activacion_windows/MAS_AIO.cmd --help
+```
+
+## Step 3. Run a real case
+
+```bash
+| Categoría | Script | Privilegio / Entorno | Descripción Breve |
+| :--- | :--- | :---: | :--- |
+| **activacion_windows** | `MAS_AIO.cmd` | Administrador (Windows) | Script All-in-One de activación para Windows y Office (Microsoft Activation Scripts). |
+| **desinstalacion_software** | `eliminar_software_menores.sh` | Root (`sudo`) | Detección y purga profunda de software infantil/educativo en apt, flatpak, snap, pacstall, brew, npm. |
+| **dpkg_apt** | `apt_check.py` | Usuario / Root | Diagnóstico rápido de dependencias, repositorios PPA y conflictos en servicios APT. |
+| **dpkg_apt** | `reparar_dpkg.sh` | Root (`sudo`) | Elimina bloqueos, repara dependencias y purga paquetes en estado residual (`rc`). |
+```
+
+## Step 4. Verify
+
+- Check the generated files and terminal output.
+- Run `git status` to confirm no unexpected changes.
+- If something fails, rerun with `--help` and review the requirements.
+
+## Exercises
+
+1. Run the script with each main option and note the differences.
+2. Change one parameter and explain how the result changes.
+3. Restore the initial state with `git checkout -- .`.
+
+## Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `Permission denied` | `chmod +x activacion_windows/MAS_AIO.cmd` |
+| Missing Python module | `python3 -m pip install <module>` |
+| Mirror not syncing | Check `GITLAB_TOKEN` / `GH_TOKEN` secrets |
+
+## Glossary
+
+- **script**: file with instructions to automate a task.
+- **mirror**: identical copy of the repository on another platform.
+- **dry-run**: simulation that changes nothing.
+
+For more context: Ubicación / Path: /home/bender/Descargas/scriptsreparacion/.
