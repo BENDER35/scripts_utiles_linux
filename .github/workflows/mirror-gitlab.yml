@@ -10,7 +10,10 @@ on:
 
 concurrency:
   group: mirror-gitlab
-  cancel-in-progress: true
+  # Un push de main y otro de etiqueta suelen llegar casi a la vez (p. ej. al
+  # publicar una release). Cancelar la primera ejecución puede dejar el espejo
+  # desactualizado si la ejecución que queda termina fallando.
+  cancel-in-progress: false
 
 permissions:
   contents: read

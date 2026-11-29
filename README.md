@@ -38,6 +38,9 @@ scripts_reparacion/
 │       ├── generate_illustrations.py
 │       ├── generate_n64_images.py
 │       └── test_docx.py
+├── instalacion_compiladores/     # Instaladores de compiladores, intérpretes y transpiladores (Linux/Windows)
+│   ├── instalar_compiladores_linux.sh
+│   └── instalar_compiladores_windows.ps1
 ├── memoria_swap/                 # Creación y ajuste dinámico de memoria Swap
 │   └── setup_swap.sh
 ├── opencode/                     # Instalación y configuración de OpenCode AI
@@ -101,6 +104,8 @@ scripts_reparacion/
 | **guias_y_manuales** | `xbox_retroarch/*` (10 scripts) | Python 3 | Generación del manual de Xbox en ODT/DOCX, maquetación e infografías de emuladores y BIOS. |
 | **guias_y_manuales** | `tcl/generar_manual_tcl.py` | Python 3 | Generación estructurada de documentación técnica para dispositivos TCL. |
 | **guias_y_manuales** | `samsung_n150/*` (36 scripts) | Python 3 (PIL/NumPy) | Análisis por visión artificial de vistas, puertos e infografía técnica del netbook Samsung N150. |
+| **instalacion_compiladores** | `instalar_compiladores_linux.sh` | Root (`sudo`) | Instala GCC/G++/Clang, MinGW-w64, Rust, Go, Python, Node/TypeScript, Babel, Java, .NET, PHP, Ruby, Perl, Lua y Wine en Ubuntu/Debian. |
+| **instalacion_compiladores** | `instalar_compiladores_windows.ps1` | Administrador (PowerShell) | Instala MSVC, LLVM, CMake, Ninja, MSYS2, Rust, Go, Python, Node/TypeScript, Babel, JDK, .NET, PHP, Ruby y Git mediante `winget`. |
 | **memoria_swap** | `setup_swap.sh` | Root (`sudo`) | Calcula tamaño ideal según RAM, crea `/swapfile` y optimiza `swappiness`. |
 | **opencode** | `instalar_opencode_root.sh` | Root (`sudo`) | Instala y enlaza globalmente el CLI de OpenCode AI con permisos adecuados. |
 | **pacstall** | `reparar_pacstall.sh` | Root (`sudo`) | Mantenimiento, actualización de repositorios y saneamiento de Pacstall. |
@@ -127,6 +132,15 @@ scripts_reparacion/
 | **variety_fondo_pantalla** | `set_wallpaper_parcheado.sh` | Usuario | Adapta el cambiador Variety al subsistema Xfconf de XFCE 4.20. |
 | **waydroid_y_wayland** | `iniciar_waydroid.sh` | Usuario | Lanza Waydroid en Wayland nativo o encapsulado en Cage si se está en X11. |
 | **waydroid_y_wayland** | `reparar_wayland_waydroid_obs.sh` | Root (`sudo`) | Instala portales WLR, compositor Cage y configura captura en OBS Studio. |
+
+---
+
+### 🆕 Novedades de la v1.5.0
+
+- **`instalacion_compiladores/instalar_compiladores_linux.sh`** — Instalador Bash para Ubuntu/Debian (requiere `sudo`) que despliega compiladores nativos, compilación cruzada a Windows (MinGW-w64 y target Rust `x86_64-pc-windows-gnu`) y herramientas de build, con gestión interactiva de Wine. Instala globalmente `tsc`, `ts-node`, `esbuild` y **Babel** (`@babel/core`, `@babel/cli`, `@babel/preset-env`).
+- **`instalacion_compiladores/instalar_compiladores_windows.ps1`** — Instalador PowerShell (requiere Administrador) basado en `winget` para Visual Studio Build Tools, LLVM, CMake, Ninja, MSYS2, Rust, Go, Python, Node.js, JDK Temurin 21, .NET 8, PHP, Ruby y Git. También instala globalmente TypeScript, `ts-node` y **Babel** mediante `npm`.
+- **Babel en la documentación:** queda registrado como el transpilador JavaScript complementario a TypeScript y `esbuild`. Transforma sintaxis ES2015+ y JSX a código compatible con navegadores o versiones antiguas de Node mediante presets.
+- **Espejo automático reforzado:** `.github/workflows/mirror-gitlab.yml` ya no cancela ejecuciones en curso, evitando que un push de etiqueta deje sin sincronizar un push de `main`.
 
 ---
 
@@ -236,7 +250,7 @@ This repository holds a structured, multi-domain suite of scripts (Bash, Python,
 
 Each script is placed in a dedicated folder categorizing the targeted operational domain or application.
 
-The latest update (v1.4.0) added **63 new scripts** (activation, software removal, APT checks, VM networking, 36 Samsung N150 vision utilities, TCL/Xbox manuals, 8 Excel report generators and system diagnostics). They are all documented individually in the [detailed inventory](#-inventario-detallado-de-los-scripts-añadidos-en-la-última-actualización-v140) above. Branch and tag mirroring to GitLab is handled by `.github/workflows/mirror-gitlab.yml`.
+The latest update (v1.5.0) adds the `instalacion_compiladores/` installers for Linux (Bash) and Windows (PowerShell), including TypeScript, `esbuild` and **Babel** in the JavaScript toolchain. The previous v1.4.0 update added **63 new scripts** (activation, software removal, APT checks, VM networking, 36 Samsung N150 vision utilities, TCL/Xbox manuals, 8 Excel report generators and system diagnostics), all documented individually in the [detailed inventory](#-inventario-detallado-de-los-scripts-añadidos-en-la-última-actualización-v140) above. Branch and tag mirroring to GitLab is handled by `.github/workflows/mirror-gitlab.yml`.
 
 ### Quick Usage Guidelines
 

@@ -18,7 +18,8 @@ This educational manual breaks down the theoretical foundations, diagnostic work
 8. [Módulo 8: Redes en Virtualización y Contenedores / Virtualization & Container Networking](#módulo-8-redes-en-virtualización-y-contenedores--virtualization--container-networking)
 9. [Módulo 9: Desinstalación y Purga Profunda de Software Multigestor / Multi-Package Software Removal & Deep Clean](#módulo-9-desinstalación-y-purga-profunda-de-software-multigestor--multi-package-software-removal--deep-clean)
 10. [Módulo 10: Automatización Técnica, Documentación y Utilidades / Technical Automation, Documentation & Utilities](#módulo-10-automatización-técnica-documentación-y-utilidades--technical-automation-documentation--utilities)
-11. [Glosario de Comandos Esenciales / Essential Commands Glossary](#glosario-de-comandos-esenciales--essential-commands-glossary)
+11. [Módulo 11: Compiladores, Intérpretes y Transpiladores (Babel) / Compilers, Interpreters & Transpilers](#módulo-11-compiladores-intérpretes-y-transpiladores-babel--compilers-interpreters--transpilers)
+12. [Glosario de Comandos Esenciales / Essential Commands Glossary](#glosario-de-comandos-esenciales--essential-commands-glossary)
 
 ---
 
@@ -349,6 +350,26 @@ Programmatic generation of documentation and assets using Python libraries (`Pil
 * [`guias_y_manuales/samsung_n150/`](guias_y_manuales/samsung_n150/) (`make_samsung_n150_guide.py`, etc.)
 * [`guias_y_manuales/tcl/generar_manual_tcl.py`](guias_y_manuales/tcl/generar_manual_tcl.py)
 * [`activacion_windows/MAS_AIO.cmd`](activacion_windows/MAS_AIO.cmd)
+
+---
+
+## Módulo 11: Compiladores, Intérpretes y Transpiladores (Babel) / Compilers, Interpreters & Transpilers
+
+### 🇪🇸 Fundamento Teórico (Español)
+1. **Compiladores nativos y compilación cruzada:** GCC, G++ y Clang generan binarios nativos en Linux. MinGW-w64 y el target Rust `x86_64-pc-windows-gnu` permiten producir `.exe`/`.dll` de Windows desde Ubuntu/Debian.
+2. **Intérpretes y entornos de ejecución:** Python, Node.js, Java (JVM), PHP, Ruby, Perl y Lua ejecutan código a través de un runtime; Go y .NET compilan a binarios o bytecode autónomo.
+3. **Babel (`@babel/core`, `@babel/cli`, `@babel/preset-env`):** es el transpilador JavaScript de referencia. Convierte sintaxis ES2015+ y JSX a código compatible con navegadores o versiones antiguas de Node. Complementa a TypeScript (`tsc`) y a `esbuild`: estos compilan o empaquetan, mientras Babel aplica transformaciones dirigidas por presets.
+4. **Instaladores por plataforma:** `instalar_compiladores_linux.sh` usa `apt`, `npm` y `rustup` con privilegios `root`; `instalar_compiladores_windows.ps1` usa `winget` y `npm` desde PowerShell con privilegios de Administrador.
+
+### 🇬🇧 Theory & Mechanics (English)
+1. **Native and cross compilation:** GCC/G++/Clang produce Linux binaries; MinGW-w64 and the Rust `x86_64-pc-windows-gnu` target emit Windows executables from Debian/Ubuntu hosts.
+2. **Runtimes:** Python, Node.js, the JVM, PHP, Ruby, Perl and Lua interpret source or bytecode, whereas Go and .NET build standalone artifacts.
+3. **Babel:** the standard JavaScript transpiler. Presets such as `@babel/preset-env` rewrite modern syntax and JSX for older browsers or Node versions, complementing TypeScript and `esbuild`.
+4. **Platform installers:** the Linux script relies on `apt`/`rustup` with `sudo`; the Windows script relies on `winget`/`npm` in an elevated PowerShell session.
+
+#### Scripts de este módulo:
+* [`instalacion_compiladores/instalar_compiladores_linux.sh`](instalacion_compiladores/instalar_compiladores_linux.sh)
+* [`instalacion_compiladores/instalar_compiladores_windows.ps1`](instalacion_compiladores/instalar_compiladores_windows.ps1)
 
 ---
 
