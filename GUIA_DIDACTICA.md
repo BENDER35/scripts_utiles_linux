@@ -389,3 +389,9 @@ Programmatic generation of documentation and assets using Python libraries (`Pil
 | `sysctl -w net.ipv4.ip_forward=1`| Habilita reenvío IP para interfaces virtuales y bridges. | Moderado |
 | `flatpak list` / `snap list` | Audita paquetes instalados en contenedores Flatpak/Snap. | Inocuo (Lectura) |
 | `python3 <script>.py` | Ejecuta utilidades de diagnóstico, generación u hojas de cálculo. | Inocuo / Seguro |
+
+## Apéndice: Windows
+
+1. Instala WSL2 con `wsl --install` y trabaja desde la distro Ubuntu.
+2. Para sincronizar espejos desde PowerShell, define `GITLAB_TOKEN` o `GH_TOKEN` y ejecuta el `.ps1` correspondiente en `scripts/`.
+3. Comprueba el resultado con `git status` y con `git ls-remote` en ambas plataformas.
