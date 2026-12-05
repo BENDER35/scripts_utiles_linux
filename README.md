@@ -1,5 +1,11 @@
 # Scripts de Reparación y Mantenimiento del Sistema / System Repair & Maintenance Scripts
 
+## Mirror Status
+- GitHub: https://github.com/BENDER35/scripts_utiles_linux
+- GitLab: https://gitlab.com/BENDER_5000/scripts_utiles_linux
+
+This project is mirrored automatically between GitHub and GitLab for backup and accessibility (GitHub Actions + GitLab CI, plus manual scripts in `scripts/`).
+
 > **Ubicación / Path:** `/home/bender/Descargas/scripts_reparacion/`
 
 ---
@@ -43,6 +49,8 @@ scripts_reparacion/
 │   └── instalar_compiladores_windows.ps1
 ├── memoria_swap/                 # Creación y ajuste dinámico de memoria Swap
 │   └── setup_swap.sh
+├── nodejs_bun_npm/               # Corrección de Node.js, npm y Bun instalados por APT/global
+│   └── correcciones_root_bun_npm.sh
 ├── opencode/                     # Instalación y configuración de OpenCode AI
 │   └── instalar_opencode_root.sh
 ├── pacstall/                     # Mantenimiento y saneamiento del gestor Pacstall
@@ -65,6 +73,7 @@ scripts_reparacion/
 ├── retroarch/                    # Mantenimiento y logs de RetroArch (Flatpak)
 │   └── reparar_retroarch.sh
 ├── sistema_y_mantenimiento/      # Limpieza general, GRUB, systemd, /var/crash y diagnósticos profundos
+│   ├── corregir_errores_root.sh
 │   ├── corregir_errores_sistema.sh
 │   ├── corregir_sistema_logs.sh
 │   ├── corregir_sistema_root.sh
@@ -72,6 +81,7 @@ scripts_reparacion/
 │   ├── fix_errors.sh
 │   ├── fix_system_errors.sh
 │   ├── fix_system_issues.sh
+│   ├── fix_system_logs_root.sh
 │   ├── inspect_logs.py
 │   ├── reparar_errores_sistema.sh
 │   ├── reparar_sistema_y_logs.sh
@@ -86,8 +96,21 @@ scripts_reparacion/
 ├── waydroid_y_wayland/           # Contenedor Waydroid, Cage (X11) y Portales OBS
 │   ├── iniciar_waydroid.sh
 │   └── reparar_wayland_waydroid_obs.sh
+├── scripts/                      # Espejo manual multiplataforma (Bash, PowerShell y Termux)
+│   ├── mirror-to-github.sh
+│   ├── mirror-to-gitlab.sh
+│   ├── mirror-to-github.ps1
+│   ├── mirror-to-gitlab.ps1
+│   ├── mirror-to-github.termux.sh
+│   └── mirror-to-gitlab.termux.sh
+├── dotnet/MirrorNet/             # Implementación C#/.NET 10 del espejo
+│   ├── MirrorNet.csproj
+│   ├── Program.cs
+│   └── mirror.json
 ├── .github/workflows/            # CI: espejo automático GitHub -> GitLab
-│   └── mirror-gitlab.yml
+│   ├── mirror-gitlab.yml
+│   └── mirror-estandar.yml
+├── .gitlab-ci.yml                # CI: espejo automático GitLab -> GitHub
 ├── README.md                     # Este archivo de referencia
 └── GUIA_DIDACTICA.md             # Guía formativa teórica y práctica detallada
 ```
@@ -107,6 +130,7 @@ scripts_reparacion/
 | **instalacion_compiladores** | `instalar_compiladores_linux.sh` | Root (`sudo`) | Instala GCC/G++/Clang, MinGW-w64, Rust, Go, Python, Node/TypeScript, Babel, Java, .NET, PHP, Ruby, Perl, Lua y Wine en Ubuntu/Debian. |
 | **instalacion_compiladores** | `instalar_compiladores_windows.ps1` | Administrador (PowerShell) | Instala MSVC, LLVM, CMake, Ninja, MSYS2, Rust, Go, Python, Node/TypeScript, Babel, JDK, .NET, PHP, Ruby y Git mediante `winget`. |
 | **memoria_swap** | `setup_swap.sh` | Root (`sudo`) | Calcula tamaño ideal según RAM, crea `/swapfile` y optimiza `swappiness`. |
+| **nodejs_bun_npm** | `correcciones_root_bun_npm.sh` | Root (`sudo`) | Actualiza Node.js/npm por APT y paquetes globales de `/usr/local`, y corrige la propiedad de las cachés de npm, Bun y nvm. |
 | **opencode** | `instalar_opencode_root.sh` | Root (`sudo`) | Instala y enlaza globalmente el CLI de OpenCode AI con permisos adecuados. |
 | **pacstall** | `reparar_pacstall.sh` | Root (`sudo`) | Mantenimiento, actualización de repositorios y saneamiento de Pacstall. |
 | **permisos** | `reparar_permisos.sh` | Root (`sudo`) | Restaura propiedad y permisos en `.config`, `.cache` y `.local` del usuario. |
@@ -114,6 +138,7 @@ scripts_reparacion/
 | **red_y_vms** | `reparar_red_vms.sh` | Root (`sudo`) | Diagnóstico y reparación de adaptadores virtuales, NAT y puentes en VMware, VBox, KVM y Waydroid. |
 | **reportes_excel** | `reportes_excel/*` (8 scripts) | Python 3 (openpyxl) | Generación y estilización automatizada de informes de control operativo, SAT y balances. |
 | **retroarch** | `reparar_retroarch.sh` | Usuario | Configura rutas, repara configs y directorios de log para RetroArch Flatpak. |
+| **sistema_y_mantenimiento** | `corregir_errores_root.sh` | Root (`sudo`) | Corrige el `PIDFile` de AnyDesk, consolida reglas udev Android duplicadas (22d9), limpia `/var/crash`, repara Flatpak y regenera initramfs/GRUB. |
 | **sistema_y_mantenimiento** | `corregir_errores_sistema.sh` | Root (`sudo`) | Limpia `apport`/`/var/crash`, corrige PAM de XFCE, Postfix, Snap, Flatpak, DPKG y GRUB. |
 | **sistema_y_mantenimiento** | `corregir_sistema_logs.sh` | Root (`sudo`) | Mantenimiento preventivo, corrección de logs corruptos, journald, apt y GRUB. |
 | **sistema_y_mantenimiento** | `corregir_sistema_root.sh` | Root (`sudo`) | Mantenimiento integral: VMware, reglas udev, Flatpak, syslog y GRUB. |
@@ -121,6 +146,7 @@ scripts_reparacion/
 | **sistema_y_mantenimiento** | `fix_errors.sh` | Root (`sudo`) | Regenera `/boot/grub/grubenv` para solventar errores de arranque. |
 | **sistema_y_mantenimiento** | `fix_system_errors.sh` | Root (`sudo`) | Limpieza de volcados huérfanos en `/var/crash` y saneamiento de logs. |
 | **sistema_y_mantenimiento** | `fix_system_issues.sh` | Root (`sudo`) | Detección de anomalías en logs y depuración de reportes del sistema. |
+| **sistema_y_mantenimiento** | `fix_system_logs_root.sh` | Root (`sudo`) | Corrige VirtualBox VNC ExtPack, apport, Postfix, spice-vdagent, journald, logrotate y permisos APT; valida boot.log y grub.cfg. |
 | **sistema_y_mantenimiento** | `inspect_logs.py` | Python 3 | Inspección selectiva y filtrado de errores críticos en `journalctl` y `syslog`. |
 | **sistema_y_mantenimiento** | `reparar_errores_sistema.sh` | Root (`sudo`) | Soluciona GID `uinput`, usuarios D-Bus malcontent, systemd y paquetes. |
 | **sistema_y_mantenimiento** | `reparar_sistema_y_logs.sh` | Root (`sudo`) | Corrección de fallos en Firefox, Thunderbird, Flatpak, Snap, Xsession y GRUB. |
@@ -132,6 +158,15 @@ scripts_reparacion/
 | **variety_fondo_pantalla** | `set_wallpaper_parcheado.sh` | Usuario | Adapta el cambiador Variety al subsistema Xfconf de XFCE 4.20. |
 | **waydroid_y_wayland** | `iniciar_waydroid.sh` | Usuario | Lanza Waydroid en Wayland nativo o encapsulado en Cage si se está en X11. |
 | **waydroid_y_wayland** | `reparar_wayland_waydroid_obs.sh` | Root (`sudo`) | Instala portales WLR, compositor Cage y configura captura en OBS Studio. |
+
+---
+
+### 🆕 Novedades de la v2026.12.05
+
+- **`nodejs_bun_npm/correcciones_root_bun_npm.sh`** — Requiere `sudo`. Ejecuta `apt-get update` y actualiza `nodejs`/`npm` del sistema, actualiza los paquetes globales de `/usr/local` con el `npm` de APT (`/usr/bin/npm`) y restaura la propiedad del usuario en `~/.npm`, `~/.bun` y `~/.config/nvm`. Finaliza mostrando las versiones de Node/npm y el listado global, evitando mezclar instalaciones de nvm o Linuxbrew.
+- **`sistema_y_mantenimiento/corregir_errores_root.sh`** — Requiere `sudo`. Corrige el `PIDFile` heredado de AnyDesk (`/var/run` → `/run`) con copia de seguridad, consolida la regla udev duplicada del vendor Android `22d9`, limpia informes obsoletos de `/var/crash`, restablece `apport-autoreport.service`, repara `dpkg`/APT, ejecuta `flatpak repair --system` y regenera initramfs y GRUB.
+- **`sistema_y_mantenimiento/fix_system_logs_root.sh`** — Requiere `sudo`. Aplica correcciones detectadas en una auditoría de logs: versión pendiente del VNC Extension Pack de VirtualBox, volcados de apport, propietario de `resolv.conf` de Postfix y hooks que preservaban `root`, override de `spice-vdagent`, límite de journald (200 MB / 2 semanas), `maxsize 50M` en logrotate de rsyslog y permisos de `google-earth-pro.sources`. Termina comprobando `dpkg`/APT, `/var/log/boot.log` y la sintaxis de `grub.cfg`.
+- **Espejo GitLab → GitHub corregido:** se ha eliminado una llave de cierre sobrante en `${REMOTE_NAME}}` de `scripts/mirror-to-github.sh` y `scripts/mirror-to-github.termux.sh`, que generaba un remoto inválido (`github-mirror}`) y hacía fallar el `git push` del espejo automático de GitLab CI. Se ha validado el espejo con repositorios locales y también la variante .NET. Los repositorios de referencia son GitHub `BENDER35/scripts_utiles_linux` y GitLab `BENDER_5000/scripts_utiles_linux`.
 
 ---
 
@@ -250,7 +285,7 @@ This repository holds a structured, multi-domain suite of scripts (Bash, Python,
 
 Each script is placed in a dedicated folder categorizing the targeted operational domain or application.
 
-The latest update (v1.5.0) adds the `instalacion_compiladores/` installers for Linux (Bash) and Windows (PowerShell), including TypeScript, `esbuild` and **Babel** in the JavaScript toolchain. The previous v1.4.0 update added **63 new scripts** (activation, software removal, APT checks, VM networking, 36 Samsung N150 vision utilities, TCL/Xbox manuals, 8 Excel report generators and system diagnostics), all documented individually in the [detailed inventory](#-inventario-detallado-de-los-scripts-añadidos-en-la-última-actualización-v140) above. Branch and tag mirroring to GitLab is handled by `.github/workflows/mirror-gitlab.yml`.
+The v2026.12.05 update adds the `nodejs_bun_npm/` category (`correcciones_root_bun_npm.sh`) and two root-level log/system repair scripts (`corregir_errores_root.sh`, `fix_system_logs_root.sh`), and fixes the GitLab → GitHub mirror push in `scripts/mirror-to-github.sh` and its Termux variant. The v1.5.0 update added the `instalacion_compiladores/` installers for Linux (Bash) and Windows (PowerShell), including TypeScript, `esbuild` and **Babel** in the JavaScript toolchain. The v1.4.0 update added **63 new scripts** (activation, software removal, APT checks, VM networking, 36 Samsung N150 vision utilities, TCL/Xbox manuals, 8 Excel report generators and system diagnostics), all documented individually in the [detailed inventory](#-inventario-detallado-de-los-scripts-añadidos-en-la-última-actualización-v140) above. Branch and tag mirroring is handled by `.github/workflows/mirror-gitlab.yml`, `.github/workflows/mirror-estandar.yml` and `.gitlab-ci.yml`.
 
 ### Quick Usage Guidelines
 
@@ -280,6 +315,21 @@ The latest update (v1.5.0) adds the `instalacion_compiladores/` installers for L
 
 5. **Educational Guide:**
    For an in-depth breakdown of how Linux processes, memory management, virtual networks, and D-Bus interfaces operate behind each script, read [GUIA_DIDACTICA.md](GUIA_DIDACTICA.md).
+
+## Verificación del espejo automático
+
+El espejo se considera correcto cuando ambas plataformas apuntan al mismo commit en `main` y comparten la misma etiqueta de release:
+
+```bash
+git ls-remote https://github.com/BENDER35/scripts_utiles_linux.git refs/heads/main
+git ls-remote https://gitlab.com/BENDER_5000/scripts_utiles_linux.git refs/heads/main
+git ls-remote --tags https://github.com/BENDER35/scripts_utiles_linux.git
+git ls-remote --tags https://gitlab.com/BENDER_5000/scripts_utiles_linux.git
+```
+
+- **Automático GitHub → GitLab:** `.github/workflows/mirror-gitlab.yml` y `.github/workflows/mirror-estandar.yml` en cada push a `main`, etiqueta o ejecución manual.
+- **Automático GitLab → GitHub:** `.gitlab-ci.yml` ejecuta `scripts/mirror-to-github.sh` en cada push o etiqueta.
+- **Manual:** `scripts/mirror-to-gitlab.*` y `scripts/mirror-to-github.*` (Bash, PowerShell, Termux y .NET).
 
 ## Uso en Windows
 

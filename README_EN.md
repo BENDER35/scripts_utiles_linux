@@ -6,7 +6,9 @@
 
 ## Description
 
-Ubicación / Path: /home/bender/Descargas/scriptsreparacion/
+Ubicación / Path: /home/bender/Descargas/scripts_reparacion/
+
+Latest update (v2026.12.05): new `nodejs_bun_npm/` category and two system/log repair scripts under `sistema_y_mantenimiento/`. The GitLab → GitHub mirror push was also fixed and verified.
 
 ## Main files
 
@@ -22,6 +24,9 @@ Ubicación / Path: /home/bender/Descargas/scriptsreparacion/
 - `guias_y_manuales/samsung_n150/download_more.py`
 - `guias_y_manuales/samsung_n150/find_left_ports.py`
 - `guias_y_manuales/samsung_n150/find_manual_pdf.py`
+- `nodejs_bun_npm/correcciones_root_bun_npm.sh`
+- `sistema_y_mantenimiento/corregir_errores_root.sh`
+- `sistema_y_mantenimiento/fix_system_logs_root.sh`
 
 
 ## Requirements
@@ -40,16 +45,17 @@ chmod +x *.sh scripts/*.sh 2>/dev/null || true
 
 ## Usage
 
-```bash
-| Categoría | Script | Privilegio / Entorno | Descripción Breve |
+| Category | Script | Privilege / Environment | Short description |
 | :--- | :--- | :---: | :--- |
-| **activacion_windows** | `MAS_AIO.cmd` | Administrador (Windows) | Script All-in-One de activación para Windows y Office (Microsoft Activation Scripts). |
-| **desinstalacion_software** | `eliminar_software_menores.sh` | Root (`sudo`) | Detección y purga profunda de software infantil/educativo en apt, flatpak, snap, pacstall, brew, npm. |
-| **dpkg_apt** | `apt_check.py` | Usuario / Root | Diagnóstico rápido de dependencias, repositorios PPA y conflictos en servicios APT. |
-| **dpkg_apt** | `reparar_dpkg.sh` | Root (`sudo`) | Elimina bloqueos, repara dependencias y purga paquetes en estado residual (`rc`). |
-```
+| **activacion_windows** | `MAS_AIO.cmd` | Administrator (Windows) | All-in-One activation script for Windows and Office (Microsoft Activation Scripts). |
+| **desinstalacion_software** | `eliminar_software_menores.sh` | Root (`sudo`) | Deep detection and purge of child/educational software across apt, flatpak, snap, pacstall, brew and npm. |
+| **dpkg_apt** | `apt_check.py` | User / Root | Quick diagnosis of dependencies, PPA repositories and APT service conflicts. |
+| **dpkg_apt** | `reparar_dpkg.sh` | Root (`sudo`) | Removes locks, repairs dependencies and purges packages left in the `rc` state. |
+| **nodejs_bun_npm** | `correcciones_root_bun_npm.sh` | Root (`sudo`) | Updates APT Node.js/npm and `/usr/local` global packages, and fixes ownership of npm, Bun and nvm caches. |
+| **sistema_y_mantenimiento** | `corregir_errores_root.sh` | Root (`sudo`) | Fixes AnyDesk `PIDFile`, duplicate Android udev rules, `/var/crash`, Flatpak, dpkg/APT, initramfs and GRUB. |
+| **sistema_y_mantenimiento** | `fix_system_logs_root.sh` | Root (`sudo`) | Repairs VirtualBox VNC ExtPack, apport, Postfix, spice-vdagent, journald, logrotate and APT permissions; validates boot.log and grub.cfg. |
 
-Run `--help` to see the actual options.
+Run `--help` to see the actual options (where available).
 
 ## Automatic mirror
 
@@ -58,7 +64,12 @@ Bidirectional synchronization GitHub ↔ GitLab using GitHub Actions and GitLab 
 - GitHub: `BENDER35/scripts_utiles_linux`
 - GitLab: `BENDER_5000/scripts_utiles_linux`
 
-To force a manual sync, run `scripts/mirror-to-gitlab.sh` or `scripts/mirror-to-github.sh`.
+To force a manual sync, run `scripts/mirror-to-gitlab.sh` or `scripts/mirror-to-github.sh`. Verify both sides with:
+
+```bash
+git ls-remote https://github.com/BENDER35/scripts_utiles_linux.git refs/heads/main
+git ls-remote https://gitlab.com/BENDER_5000/scripts_utiles_linux.git refs/heads/main
+```
 
 ## License
 

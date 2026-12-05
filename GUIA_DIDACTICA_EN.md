@@ -8,7 +8,7 @@ Learn how to use `activacion_windows/MAS_AIO.cmd` step by step, understand each 
 
 ## Before you start
 
-Ubicación / Path: /home/bender/Descargas/scriptsreparacion/
+Ubicación / Path: /home/bender/Descargas/scripts_reparacion/
 
 ## Step 1. Prepare the environment
 
@@ -28,14 +28,22 @@ Run the help or dry-run mode first (if available) and read the output:
 
 ## Step 3. Run a real case
 
-```bash
-| Categoría | Script | Privilegio / Entorno | Descripción Breve |
+| Category | Script | Privilege / Environment | Short description |
 | :--- | :--- | :---: | :--- |
-| **activacion_windows** | `MAS_AIO.cmd` | Administrador (Windows) | Script All-in-One de activación para Windows y Office (Microsoft Activation Scripts). |
-| **desinstalacion_software** | `eliminar_software_menores.sh` | Root (`sudo`) | Detección y purga profunda de software infantil/educativo en apt, flatpak, snap, pacstall, brew, npm. |
-| **dpkg_apt** | `apt_check.py` | Usuario / Root | Diagnóstico rápido de dependencias, repositorios PPA y conflictos en servicios APT. |
-| **dpkg_apt** | `reparar_dpkg.sh` | Root (`sudo`) | Elimina bloqueos, repara dependencias y purga paquetes en estado residual (`rc`). |
-```
+| **activacion_windows** | `MAS_AIO.cmd` | Administrator (Windows) | All-in-One activation script for Windows and Office (Microsoft Activation Scripts). |
+| **desinstalacion_software** | `eliminar_software_menores.sh` | Root (`sudo`) | Deep detection and purge of child/educational software across apt, flatpak, snap, pacstall, brew and npm. |
+| **dpkg_apt** | `apt_check.py` | User / Root | Quick diagnosis of dependencies, PPA repositories and APT service conflicts. |
+| **dpkg_apt** | `reparar_dpkg.sh` | Root (`sudo`) | Removes locks, repairs dependencies and purges packages left in the `rc` state. |
+| **nodejs_bun_npm** | `correcciones_root_bun_npm.sh` | Root (`sudo`) | Updates APT Node.js/npm and `/usr/local` globals, then fixes npm/Bun/nvm cache ownership. |
+| **sistema_y_mantenimiento** | `corregir_errores_root.sh` | Root (`sudo`) | Fixes AnyDesk `PIDFile`, duplicate Android udev rules, `/var/crash`, Flatpak, dpkg/APT, initramfs and GRUB. |
+| **sistema_y_mantenimiento** | `fix_system_logs_root.sh` | Root (`sudo`) | Repairs VirtualBox VNC ExtPack, apport, Postfix, spice-vdagent, journald, logrotate and APT permissions. |
+
+### v2026.12.05 additions
+
+- `nodejs_bun_npm/correcciones_root_bun_npm.sh` — updates Node.js/npm from APT, updates `/usr/local` global packages and restores ownership of `~/.npm`, `~/.bun` and `~/.config/nvm`.
+- `sistema_y_mantenimiento/corregir_errores_root.sh` — consolidates Android udev rules, fixes AnyDesk, cleans crash dumps, repairs Flatpak/dpkg/APT and regenerates initramfs/GRUB.
+- `sistema_y_mantenimiento/fix_system_logs_root.sh` — applies log-audit fixes (VirtualBox VNC, Postfix, spice-vdagent, journald, logrotate) and validates boot logs and GRUB syntax.
+- Mirror fix: removed a stray brace in `scripts/mirror-to-github.sh` and its Termux variant, and validated GitLab → GitHub synchronization.
 
 ## Step 4. Verify
 
@@ -63,7 +71,7 @@ Run the help or dry-run mode first (if available) and read the output:
 - **mirror**: identical copy of the repository on another platform.
 - **dry-run**: simulation that changes nothing.
 
-For more context: Ubicación / Path: /home/bender/Descargas/scriptsreparacion/.
+For more context: Ubicación / Path: /home/bender/Descargas/scripts_reparacion/.
 
 ## Appendix: Windows
 

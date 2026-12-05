@@ -19,7 +19,8 @@ This educational manual breaks down the theoretical foundations, diagnostic work
 9. [Módulo 9: Desinstalación y Purga Profunda de Software Multigestor / Multi-Package Software Removal & Deep Clean](#módulo-9-desinstalación-y-purga-profunda-de-software-multigestor--multi-package-software-removal--deep-clean)
 10. [Módulo 10: Automatización Técnica, Documentación y Utilidades / Technical Automation, Documentation & Utilities](#módulo-10-automatización-técnica-documentación-y-utilidades--technical-automation-documentation--utilities)
 11. [Módulo 11: Compiladores, Intérpretes y Transpiladores (Babel) / Compilers, Interpreters & Transpilers](#módulo-11-compiladores-intérpretes-y-transpiladores-babel--compilers-interpreters--transpilers)
-12. [Glosario de Comandos Esenciales / Essential Commands Glossary](#glosario-de-comandos-esenciales--essential-commands-glossary)
+12. [Módulo 12: Node.js, Bun y npm (Actualización y Permisos) / Node.js, Bun & npm (Updates & Permissions)](#módulo-12-nodejs-bun-y-npm-actualización-y-permisos--nodejs-bun--npm-updates--permissions)
+13. [Glosario de Comandos Esenciales / Essential Commands Glossary](#glosario-de-comandos-esenciales--essential-commands-glossary)
 
 ---
 
@@ -96,6 +97,7 @@ The boot sequence hands off from firmware to **GRUB2**, which stages kernel para
 - **Deep Log Inspection & System Health:** Utilizing automated diagnostics (`detailed_check.py`, `inspect_logs.py`, `corregir_sistema_logs.sh`) isolates active core dumps and journal errors without service interruption.
 
 #### Scripts de este módulo:
+* [`sistema_y_mantenimiento/corregir_errores_root.sh`](sistema_y_mantenimiento/corregir_errores_root.sh)
 * [`sistema_y_mantenimiento/corregir_errores_sistema.sh`](sistema_y_mantenimiento/corregir_errores_sistema.sh)
 * [`sistema_y_mantenimiento/corregir_sistema_logs.sh`](sistema_y_mantenimiento/corregir_sistema_logs.sh)
 * [`sistema_y_mantenimiento/corregir_sistema_root.sh`](sistema_y_mantenimiento/corregir_sistema_root.sh)
@@ -103,6 +105,7 @@ The boot sequence hands off from firmware to **GRUB2**, which stages kernel para
 * [`sistema_y_mantenimiento/fix_errors.sh`](sistema_y_mantenimiento/fix_errors.sh)
 * [`sistema_y_mantenimiento/fix_system_errors.sh`](sistema_y_mantenimiento/fix_system_errors.sh)
 * [`sistema_y_mantenimiento/fix_system_issues.sh`](sistema_y_mantenimiento/fix_system_issues.sh)
+* [`sistema_y_mantenimiento/fix_system_logs_root.sh`](sistema_y_mantenimiento/fix_system_logs_root.sh)
 * [`sistema_y_mantenimiento/inspect_logs.py`](sistema_y_mantenimiento/inspect_logs.py)
 * [`sistema_y_mantenimiento/reparar_errores_sistema.sh`](sistema_y_mantenimiento/reparar_errores_sistema.sh)
 * [`sistema_y_mantenimiento/reparar_sistema_y_logs.sh`](sistema_y_mantenimiento/reparar_sistema_y_logs.sh)
@@ -139,6 +142,12 @@ sudo chmod 644 /var/spool/postfix/etc/resolv.conf
 # Ejecutar chequeo detallado y corrección de logs:
 sudo bash sistema_y_mantenimiento/corregir_sistema_logs.sh
 python3 sistema_y_mantenimiento/detailed_check.py
+
+# Correcciones root tras auditoría de logs (AnyDesk, udev Android, Flatpak, GRUB):
+sudo bash sistema_y_mantenimiento/corregir_errores_root.sh
+
+# Correcciones específicas: VirtualBox VNC, Postfix, spice-vdagent, journald y logrotate:
+sudo bash sistema_y_mantenimiento/fix_system_logs_root.sh
 ```
 
 ---
@@ -370,6 +379,37 @@ Programmatic generation of documentation and assets using Python libraries (`Pil
 #### Scripts de este módulo:
 * [`instalacion_compiladores/instalar_compiladores_linux.sh`](instalacion_compiladores/instalar_compiladores_linux.sh)
 * [`instalacion_compiladores/instalar_compiladores_windows.ps1`](instalacion_compiladores/instalar_compiladores_windows.ps1)
+
+---
+
+## Módulo 12: Node.js, Bun y npm (Actualización y Permisos) / Node.js, Bun & npm (Updates & Permissions)
+
+### 🇪🇸 Fundamento Teórico (Español)
+1. **Instalaciones paralelas:** Node.js y npm pueden proceder de APT (`/usr/bin`), de nvm (`~/.config/nvm`), de Linuxbrew o de instaladores oficiales. Mezclar binarios y prefijos distintos provoca versiones incoherentes, `EACCES` y módulos globales invisibles.
+2. **Prefijo global:** npm instala paquetes globales en el prefijo configurado. En Ubuntu/Debian el prefijo de APT es `/usr/local`, por lo que actualizar con `/usr/bin/npm --prefix /usr/local` evita tocar la instalación de nvm o Linuxbrew.
+3. **Cachés de usuario:** npm, Bun y nvm guardan datos en `~/.npm`, `~/.bun` y `~/.config/nvm`. Si se ejecutaron comandos con `sudo`, estos directorios pueden quedar propiedades de `root`; el usuario pierde la capacidad de escribir y las instalaciones fallan con `EACCES`.
+4. **Reparación determinista:** el script eleva privilegios solo cuando es necesario, actualiza primero la paquetería del sistema, después los globales de `/usr/local` y finalmente devuelve la propiedad de las cachés al usuario original (`SUDO_USER`).
+
+### 🇬🇧 Theory & Mechanics (English)
+1. **Parallel installations:** Node.js/npm may come from APT (`/usr/bin`), nvm (`~/.config/nvm`), Linuxbrew or vendor installers. Mixing prefixes causes version drift, `EACCES` errors and invisible global modules.
+2. **Global prefix:** on Ubuntu/Debian APT uses `/usr/local` as the global prefix. Calling `/usr/bin/npm --prefix /usr/local` updates the system copy without touching nvm or Linuxbrew.
+3. **User caches:** npm, Bun and nvm store data in `~/.npm`, `~/.bun` and `~/.config/nvm`. Running commands through `sudo` can leave those directories owned by `root`, breaking subsequent user installs.
+4. **Deterministic repair:** the script upgrades system packages, then `/usr/local` globals, and finally restores cache ownership to the original user (`SUDO_USER`).
+
+#### Script de este módulo:
+* [`nodejs_bun_npm/correcciones_root_bun_npm.sh`](nodejs_bun_npm/correcciones_root_bun_npm.sh)
+
+#### Procedimiento Técnico / Technical Procedure:
+```bash
+# Ejecutar con sudo; el script se re-ejecuta con sudo si hace falta:
+sudo bash nodejs_bun_npm/correcciones_root_bun_npm.sh
+
+# Equivalente manual de la actualización del prefijo de APT:
+sudo /usr/bin/npm update -g --prefix /usr/local
+
+# Devolver la propiedad de las cachés al usuario real:
+sudo chown -R "$USER:$USER" ~/.npm ~/.bun ~/.config/nvm
+```
 
 ---
 
